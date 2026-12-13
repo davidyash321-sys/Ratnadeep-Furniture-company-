@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173b32">
+  <meta name="description" content="Ratnadeep Furniture ERP">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>Ratnadeep Furniture ERP</title>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div><div class="brand">RATNADEEP <span>FURNITURE</span></div><small>Business management</small></div>
+      <button id="logoutBtn" class="secondary hidden">Logout</button>
+    </header>
+    <main>
+      <section id="setupNotice" class="notice hidden"></section>
+      <section id="authView" class="panel auth-panel">
+        <h1>Welcome back</h1><p>Sign in to your furniture business workspace.</p>
+        <form id="loginForm">
+          <label>Email<input name="email" type="email" autocomplete="username" required></label>
+          <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+          <button class="primary" type="submit">Sign in</button>
+        </form>
+        <p class="muted">First-time setup: create your first user in Supabase Authentication, then assign the admin role using the SQL instructions in README.</p>
+        <div id="authMessage" class="message"></div>
+      </section>
+      <section id="appView" class="hidden">
+        <div class="welcome"><div><h1 id="pageTitle">Dashboard</h1><p id="userLine">Your business at a glance</p></div><span class="live-dot">Workspace</span></div>
+        <nav id="nav" class="nav"></nav>
+        <section id="dashboard" class="view">
+          <div class="stats" id="stats"></div>
+          <div class="panel"><h2>Quick actions</h2><div class="quick-actions">
+            <button data-go="customers">＋ Customer</button><button data-go="sales">＋ Sale</button><button data-go="stock">＋ Stock item</button><button data-go="production">＋ Production job</button>
+          </div></div>
+          <div class="panel"><h2>Recent activity</h2><div id="recent" class="empty">Your latest records will appear here.</div></div>
+        </section>
+        <section id="moduleView" class="view hidden">
+          <div class="panel">
+            <div class="module-head"><div><h2 id="moduleTitle">Customers</h2><p id="moduleDesc" class="muted"></p></div><button id="addBtn" class="primary">＋ Add new</button></div>
+            <div id="recordFormWrap" class="form-wrap hidden"></div>
+            <div class="table-wrap"><table><thead id="tableHead"></thead><tbody id="tableBody"></tbody></table></div>
+            <p id="moduleMessage" class="message"></p>
+          </div>
+        </section>
+      </section>
+    </main>
+    <footer>© <span id="year"></span> Ratnadeep Furniture · ERP</footer>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
