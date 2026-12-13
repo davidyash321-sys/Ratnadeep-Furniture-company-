@@ -3,182 +3,334 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ratnadeep Furniture ERP</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f2f4f8;color:#222}
-header{background:#183153;color:white;padding:20px}
+body{margin:0;background:#f1f4f8;font-family:Arial;color:#202938}
+header{background:#183153;color:white;padding:19px}
 header h2{margin:0}
-header p{margin:6px 0 0;color:#d5e2f5}
-nav{display:flex;overflow-x:auto;background:#fff;padding:10px;gap:8px}
-nav button{border:0;background:#e8edf5;padding:12px;border-radius:8px;white-space:nowrap}
+header p{margin:6px 0 0}
+nav{display:flex;overflow:auto;background:white;padding:9px;gap:7px;position:sticky;top:0}
+nav button{padding:11px;border:0;border-radius:8px;background:#e8edf5;white-space:nowrap}
 nav button.active{background:#183153;color:white}
-main{padding:15px}
+main{padding:13px}
 .page{display:none}
 .page.active{display:block}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:white;padding:18px;border-radius:12px;box-shadow:0 2px 8px #0001}
-.card h3{font-size:14px;color:#666}
-.card strong{font-size:23px}
-.panel{background:white;padding:16px;border-radius:12px;margin-top:15px}
-input,select{width:100%;padding:13px;margin:7px 0;border:1px solid #ccc;border-radius:8px}
-.action{width:100%;padding:13px;background:#183153;color:white;border:0;border-radius:8px;margin-top:8px}
-.item{background:#f5f6f8;padding:12px;margin:8px 0;border-radius:8px}
-table{width:100%;border-collapse:collapse}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card,.panel{background:white;border-radius:11px;padding:15px;margin-bottom:12px}
+.card strong{font-size:22px}
+.card small{display:block;color:#667085;margin-bottom:8px}
+input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ccd2dc;border-radius:7px;background:white}
+button.action{width:100%;padding:13px;background:#183153;color:white;border:0;border-radius:8px;margin-top:8px}
+h3{margin-top:5px}
+.item{background:#f2f4f8;padding:12px;border-radius:8px;margin:8px 0;overflow-wrap:anywhere}
+.item button{padding:7px;margin-top:7px}
+table{width:100%;border-collapse:collapse;font-size:13px}
 td,th{padding:9px;border-bottom:1px solid #ddd;text-align:left}
-.small{font-size:12px;color:#666}
+.scroll{overflow-x:auto}
+.note{font-size:12px;color:#667085}
 </style>
 </head>
 <body>
 <header>
 <h2>Ratnadeep Furniture</h2>
-<p>Furniture Management ERP</p>
+<p>Modular Furniture Manufacturing ERP</p>
 </header>
 
-<nav>
-<button class="active" onclick="show('home',this)">Dashboard</button>
-<button onclick="show('customers',this)">Customers</button>
-<button onclick="show('products',this)">Products</button>
-<button onclick="show('orders',this)">Orders</button>
-<button onclick="show('expenses',this)">Expenses</button>
-<button onclick="show('reports',this)">Reports</button>
+<nav id="nav">
+<button class="active" data-page="home">Dashboard</button>
+<button data-page="customers">Customers</button>
+<button data-page="materials">Materials</button>
+<button data-page="jobs">New Job</button>
+<button data-page="cutting">Cutting List</button>
+<button data-page="production">Production</button>
+<button data-page="labour">Labour</button>
+<button data-page="expenses">Expenses</button>
+<button data-page="reports">Reports</button>
 </nav>
 
 <main>
 <section id="home" class="page active">
-<h3>Dashboard</h3>
+<h3>Business Dashboard</h3>
 <div class="cards">
-<div class="card"><h3>Customers</h3><strong id="totalCustomers">0</strong></div>
-<div class="card"><h3>Products</h3><strong id="totalProducts">0</strong></div>
-<div class="card"><h3>Total Orders</h3><strong id="totalOrders">0</strong></div>
-<div class="card"><h3>Total Sales</h3><strong id="totalSales">₹0</strong></div>
+<div class="card"><small>Customers</small><strong id="cCount">0</strong></div>
+<div class="card"><small>Materials</small><strong id="mCount">0</strong></div>
+<div class="card"><small>Orders</small><strong id="jCount">0</strong></div>
+<div class="card"><small>Sales Value</small><strong id="sales">₹0</strong></div>
+<div class="card"><small>Production Jobs</small><strong id="pCount">0</strong></div>
+<div class="card"><small>Expenses</small><strong id="expenseTotal">₹0</strong></div>
 </div>
 <div class="panel">
-<h3>Welcome to Ratnadeep Furniture ERP</h3>
-<p>Manage your furniture business from your mobile.</p>
+<h3>Ratnadeep Furniture ERP</h3>
+<p>Customer to Cutting, Production and Installation Management.</p>
+<p class="note">डेटा फिलहाल इसी ब्राउज़र में सेव होगा।</p>
 </div>
 </section>
 
 <section id="customers" class="page">
 <h3>Customer Management</h3>
 <div class="panel">
-<input id="customerName" placeholder="Customer Name">
-<input id="customerPhone" placeholder="Mobile Number" type="tel">
-<input id="customerAddress" placeholder="Address">
+<input id="cName" placeholder="Customer Name">
+<input id="cPhone" placeholder="Mobile Number" type="tel">
+<input id="cAddress" placeholder="Address / Site">
 <button class="action" onclick="addCustomer()">Save Customer</button>
 </div>
 <div class="panel"><h3>Customer List</h3><div id="customerList"></div></div>
 </section>
 
-<section id="products" class="page">
-<h3>Product Management</h3>
+<section id="materials" class="page">
+<h3>Raw Material Stock</h3>
 <div class="panel">
-<input id="productName" placeholder="Product Name">
-<input id="productPrice" type="number" placeholder="Selling Price">
-<input id="productStock" type="number" placeholder="Stock Quantity">
-<button class="action" onclick="addProduct()">Save Product</button>
+<input id="mName" placeholder="Material Name (Plywood, MDF etc.)">
+<select id="mCategory">
+<option>Sheet Material</option>
+<option>Laminate</option>
+<option>Edge Band</option>
+<option>Hardware</option>
+<option>Adhesive</option>
+<option>Other</option>
+</select>
+<input id="mUnit" placeholder="Unit (Sheet, Piece, Meter, Kg)">
+<input id="mQty" type="number" placeholder="Opening Stock">
+<input id="mRate" type="number" placeholder="Rate per Unit ₹">
+<button class="action" onclick="addMaterial()">Save Material</button>
 </div>
-<div class="panel"><h3>Product List</h3><div id="productList"></div></div>
+<div class="panel"><h3>Purchase / Stock Entry</h3>
+<select id="purchaseMaterial"></select>
+<input id="purchaseQty" type="number" placeholder="Quantity Purchased">
+<input id="purchaseRate" type="number" placeholder="Purchase Rate">
+<button class="action" onclick="purchase()">Add Purchase</button>
+</div>
+<div class="panel"><h3>Stock Register</h3><div id="materialList"></div></div>
 </section>
 
-<section id="orders" class="page">
-<h3>New Order</h3>
+<section id="jobs" class="page">
+<h3>New Furniture Job</h3>
 <div class="panel">
-<input id="orderCustomer" placeholder="Customer Name">
-<input id="orderItem" placeholder="Furniture Item">
-<input id="orderAmount" type="number" placeholder="Order Amount">
-<button class="action" onclick="addOrder()">Save Order</button>
+<input id="jobCustomer" placeholder="Customer Name">
+<input id="jobName" placeholder="Furniture Name (Kitchen, Wardrobe etc.)">
+<input id="jobWidth" type="number" placeholder="Width (mm)">
+<input id="jobHeight" type="number" placeholder="Height (mm)">
+<input id="jobDepth" type="number" placeholder="Depth (mm)">
+<select id="cutMode">
+<option>Manual Cutting</option>
+<option>CNC Cutting</option>
+<option>Manual + CNC</option>
+</select>
+<input id="jobAmount" type="number" placeholder="Customer Order Amount ₹">
+<button class="action" onclick="addJob()">Create Job</button>
 </div>
-<div class="panel"><h3>Order History</h3><div id="orderList"></div></div>
+<div class="panel"><h3>Job Register</h3><div id="jobList"></div></div>
+</section>
+
+<section id="cutting" class="page">
+<h3>Cutting List</h3>
+<div class="panel">
+<select id="cutJob"></select>
+<input id="cutPart" placeholder="Part Name (Side, Shelf, Door etc.)">
+<input id="cutLength" type="number" placeholder="Length (mm)">
+<input id="cutWidth" type="number" placeholder="Width (mm)">
+<input id="cutThickness" type="number" placeholder="Thickness (mm)">
+<input id="cutQty" type="number" placeholder="Quantity">
+<select id="cutType">
+<option>Manual Cutting</option>
+<option>CNC Cutting</option>
+</select>
+<button class="action" onclick="addCut()">Add Cutting Item</button>
+</div>
+<div class="panel">
+<h3>Cutting Register</h3>
+<div id="cutList"></div>
+<button class="action" onclick="window.print()">Print Cutting List</button>
+</div>
+</section>
+
+<section id="production" class="page">
+<h3>Production Tracking</h3>
+<div class="panel">
+<select id="productionJob"></select>
+<select id="productionStage">
+<option>Pending</option>
+<option>Cutting</option>
+<option>Edge Banding</option>
+<option>Drilling</option>
+<option>Assembly</option>
+<option>Finishing</option>
+<option>Ready for Delivery</option>
+<option>Installed</option>
+</select>
+<input id="productionNote" placeholder="Work Details">
+<button class="action" onclick="updateProduction()">Update Production</button>
+</div>
+<div class="panel"><h3>Production History</h3><div id="productionList"></div></div>
+</section>
+
+<section id="labour" class="page">
+<h3>Labour Management</h3>
+<div class="panel">
+<input id="workerName" placeholder="Worker / Carpenter Name">
+<input id="workerWork" placeholder="Work Details">
+<input id="workerAmount" type="number" placeholder="Labour Payment ₹">
+<button class="action" onclick="addLabour()">Save Labour</button>
+</div>
+<div class="panel"><h3>Labour Register</h3><div id="labourList"></div></div>
 </section>
 
 <section id="expenses" class="page">
 <h3>Business Expenses</h3>
 <div class="panel">
 <input id="expenseName" placeholder="Expense Details">
-<input id="expenseAmount" type="number" placeholder="Amount">
+<input id="expenseAmount" type="number" placeholder="Amount ₹">
 <button class="action" onclick="addExpense()">Save Expense</button>
 </div>
-<div class="panel"><h3>Expense History</h3><div id="expenseList"></div></div>
+<div class="panel"><div id="expenseList"></div></div>
 </section>
 
 <section id="reports" class="page">
 <h3>Business Reports</h3>
 <div class="panel">
-<p>Total Sales: <strong id="reportSales">₹0</strong></p>
-<p>Total Expenses: <strong id="reportExpenses">₹0</strong></p>
-<p>Balance: <strong id="reportBalance">₹0</strong></p>
+<p>Total Orders: <b id="rOrders">0</b></p>
+<p>Total Sales: <b id="rSales">₹0</b></p>
+<p>Total Expenses: <b id="rExpenses">₹0</b></p>
+<p>Total Labour: <b id="rLabour">₹0</b></p>
+<p>Estimated Balance: <b id="rBalance">₹0</b></p>
 </div>
 </section>
 </main>
 
 <script>
-let customers=JSON.parse(localStorage.getItem('customers')||'[]');
-let products=JSON.parse(localStorage.getItem('products')||'[]');
-let orders=JSON.parse(localStorage.getItem('orders')||'[]');
-let expenses=JSON.parse(localStorage.getItem('expenses')||'[]');
-
-function save(){
-localStorage.setItem('customers',JSON.stringify(customers));
-localStorage.setItem('products',JSON.stringify(products));
-localStorage.setItem('orders',JSON.stringify(orders));
-localStorage.setItem('expenses',JSON.stringify(expenses));
+const $=id=>document.getElementById(id);
+const read=(key,def=[])=>{
+try{return JSON.parse(localStorage.getItem(key))||def}catch(e){return def}
+};
+let data={
+customers:read('customers'),
+materials:read('rf_materials'),
+jobs:read('rf_jobs',read('orders').map((o,i)=>({
+id:'OLD-'+i,customer:o.n,name:o.i,amount:o.a,mode:'Manual Cutting',
+width:0,height:0,depth:0
+}))),
+cuts:read('rf_cuts'),
+production:read('rf_production'),
+labour:read('rf_labour'),
+expenses:read('expenses').map(e=>({name:e.n,amount:e.a})),
+purchases:read('rf_purchases')
+};
+function persist(){
+Object.entries(data).forEach(([k,v])=>localStorage.setItem(
+k==='customers'?'customers':
+k==='expenses'?'expenses':'rf_'+k,
+JSON.stringify(v)));
 render();
 }
-function show(id,btn){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-btn.classList.add('active');
-render();
+function esc(v){
+return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
+function money(n){return '₹'+Number(n||0).toLocaleString('en-IN')}
+function id(){return 'RF-'+Date.now()}
 function addCustomer(){
-let n=customerName.value.trim(),p=customerPhone.value.trim();
-if(!n){alert('Customer name required');return}
-customers.push({n,p,a:customerAddress.value});
-customerName.value=customerPhone.value=customerAddress.value='';
-save();
+if(!$('cName').value.trim())return alert('Customer Name Required');
+data.customers.push({n:$('cName').value,p:$('cPhone').value,a:$('cAddress').value});
+['cName','cPhone','cAddress'].forEach(x=>$(x).value='');
+persist();
 }
-function addProduct(){
-let n=productName.value.trim(),p=Number(productPrice.value),s=Number(productStock.value);
-if(!n||p<=0||s<0||productPrice.value===''||productStock.value===''){alert('Enter valid product details');return}
-products.push({n,p,s});
-productName.value=productPrice.value=productStock.value='';
-save();
+function addMaterial(){
+let n=$('mName').value.trim(),q=Number($('mQty').value),r=Number($('mRate').value);
+if(!n||q<0||r<0)return alert('Valid details enter karein');
+data.materials.push({id:id(),name:n,category:$('mCategory').value,unit:$('mUnit').value||'Piece',qty:q,rate:r});
+$('mName').value=$('mUnit').value=$('mQty').value=$('mRate').value='';
+persist();
 }
-function addOrder(){
-let n=orderCustomer.value.trim(),i=orderItem.value.trim(),a=Number(orderAmount.value);
-if(!n||!i||a<=0){alert('Enter valid order details');return}
-orders.push({n,i,a,date:new Date().toLocaleDateString('en-IN')});
-orderCustomer.value=orderItem.value=orderAmount.value='';
-save();
+function purchase(){
+let m=data.materials.find(x=>x.id===$('purchaseMaterial').value);
+let q=Number($('purchaseQty').value),r=Number($('purchaseRate').value);
+if(!m||q<=0||r<0)return alert('Select material and quantity');
+m.qty+=q;m.rate=r;
+data.purchases.push({name:m.name,qty:q,rate:r,date:new Date().toLocaleDateString('en-IN')});
+$('purchaseQty').value=$('purchaseRate').value='';
+persist();
+}
+function addJob(){
+let name=$('jobName').value.trim(),customer=$('jobCustomer').value.trim();
+if(!name||!customer)return alert('Customer aur Furniture Name bharein');
+data.jobs.push({
+id:id(),customer,name,width:Number($('jobWidth').value),
+height:Number($('jobHeight').value),depth:Number($('jobDepth').value),
+mode:$('cutMode').value,amount:Number($('jobAmount').value),stage:'Pending'
+});
+['jobCustomer','jobName','jobWidth','jobHeight','jobDepth','jobAmount'].forEach(x=>$(x).value='');
+persist();
+}
+function addCut(){
+let job=data.jobs.find(x=>x.id===$('cutJob').value);
+let part=$('cutPart').value.trim(),l=Number($('cutLength').value),w=Number($('cutWidth').value),q=Number($('cutQty').value);
+if(!job||!part||l<=0||w<=0||q<=0)return alert('Job, part and valid dimensions required');
+data.cuts.push({id:id(),job:job.id,part,l,w,t:Number($('cutThickness').value),q,type:$('cutType').value});
+['cutPart','cutLength','cutWidth','cutThickness','cutQty'].forEach(x=>$(x).value='');
+persist();
+}
+function updateProduction(){
+let job=data.jobs.find(x=>x.id===$('productionJob').value);
+if(!job)return alert('Select a job');
+job.stage=$('productionStage').value;
+data.production.push({job:job.id,name:job.name,stage:job.stage,note:$('productionNote').value,date:new Date().toLocaleDateString('en-IN')});
+$('productionNote').value='';
+persist();
+}
+function addLabour(){
+let n=$('workerName').value.trim(),a=Number($('workerAmount').value);
+if(!n||a<=0)return alert('Worker and payment enter karein');
+data.labour.push({name:n,work:$('workerWork').value,amount:a});
+['workerName','workerWork','workerAmount'].forEach(x=>$(x).value='');
+persist();
 }
 function addExpense(){
-let n=expenseName.value.trim(),a=Number(expenseAmount.value);
-if(!n||a<=0){alert('Enter valid expense details');return}
-expenses.push({n,a});
-expenseName.value=expenseAmount.value='';
-save();
+let n=$('expenseName').value.trim(),a=Number($('expenseAmount').value);
+if(!n||a<=0)return alert('Expense details enter karein');
+data.expenses.push({name:n,amount:a});
+$('expenseName').value=$('expenseAmount').value='';
+persist();
+}
+function removeItem(group,index){
+if(!confirm('Delete this entry?'))return;
+data[group].splice(index,1);persist();
 }
 function render(){
-totalCustomers.textContent=customers.length;
-totalProducts.textContent=products.length;
-totalOrders.textContent=orders.length;
-let sales=orders.reduce((s,o)=>s+o.a,0);
-let cost=expenses.reduce((s,e)=>s+e.a,0);
-totalSales.textContent='₹'+sales.toLocaleString('en-IN');
-reportSales.textContent='₹'+sales.toLocaleString('en-IN');
-reportExpenses.textContent='₹'+cost.toLocaleString('en-IN');
-reportBalance.textContent='₹'+(sales-cost).toLocaleString('en-IN');
-customerList.innerHTML=customers.map(c=>`<div class="item"><b>${escapeText(c.n)}</b><br>${escapeText(c.p)}<br>${escapeText(c.a||'')}</div>`).join('')||'No customers yet';
-productList.innerHTML=products.map(p=>`<div class="item"><b>${escapeText(p.n)}</b><br>₹${p.p} | Stock: ${p.s}</div>`).join('')||'No products yet';
-orderList.innerHTML=orders.map(o=>`<div class="item"><b>${escapeText(o.n)}</b><br>${escapeText(o.i)}<br>₹${o.a} | ${escapeText(o.date)}</div>`).join('')||'No orders yet';
-expenseList.innerHTML=expenses.map(e=>`<div class="item">${escapeText(e.n)} — ₹${e.a}</div>`).join('')||'No expenses yet';
+$('cCount').textContent=data.customers.length;
+$('mCount').textContent=data.materials.length;
+$('jCount').textContent=data.jobs.length;
+$('pCount').textContent=data.production.length;
+let sales=data.jobs.reduce((s,x)=>s+Number(x.amount||0),0);
+let expenses=data.expenses.reduce((s,x)=>s+Number(x.amount||0),0);
+let labour=data.labour.reduce((s,x)=>s+Number(x.amount||0),0);
+$('sales').textContent=money(sales);
+$('expenseTotal').textContent=money(expenses);
+$('customerList').innerHTML=data.customers.map((x,i)=>`<div class="item">${esc(x.n)}<br>${esc(x.p)}<br>${esc(x.a)}</div>`).join('')||'No Customers';
+$('materialList').innerHTML=data.materials.map((x,i)=>`<div class="item"><b>${esc(x.name)}</b> (${esc(x.category)})<br>Stock: ${x.qty} ${esc(x.unit)} | Rate: ${money(x.rate)} <button onclick="removeItem('materials',${i})">Delete</button></div>`).join('')||'No Materials';
+$('purchaseMaterial').innerHTML='<option value="">Select Material</option>'+data.materials.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('');
+let jobOptions='<option value="">Select Job</option>'+data.jobs.map(x=>`<option value="${x.id}">${esc(x.customer)} - ${esc(x.name)}</option>`).join('');
+$('cutJob').innerHTML=jobOptions;
+$('productionJob').innerHTML=jobOptions;
+$('jobList').innerHTML=data.jobs.map((x,i)=>`<div class="item"><b>${esc(x.name)}</b><br>Customer: ${esc(x.customer)}<br>Size: ${x.width} × ${x.height} × ${x.depth} mm<br>${esc(x.mode)} | ${money(x.amount)}<br>Status: ${esc(x.stage||'Pending')} <button onclick="removeItem('jobs',${i})">Delete</button></div>`).join('')||'No Jobs';
+$('cutList').innerHTML=data.cuts.map((x,i)=>`<div class="item"><b>${esc(x.part)}</b><br>${esc(data.jobs.find(j=>j.id===x.job)?.name||'Job')}<br>${x.l} × ${x.w} × ${x.t} mm | Qty: ${x.q}<br>${esc(x.type)} <button onclick="removeItem('cuts',${i})">Delete</button></div>`).join('')||'No Cutting Items';
+$('productionList').innerHTML=data.production.map(x=>`<div class="item">${esc(x.name)} — <b>${esc(x.stage)}</b><br>${esc(x.date)} ${esc(x.note)}</div>`).join('')||'No Production Updates';
+$('labourList').innerHTML=data.labour.map((x,i)=>`<div class="item">${esc(x.name)} — ${esc(x.work)}<br>${money(x.amount)} <button onclick="removeItem('labour',${i})">Delete</button></div>`).join('')||'No Labour Entries';
+$('expenseList').innerHTML=data.expenses.map((x,i)=>`<div class="item">${esc(x.name)} — ${money(x.amount)} <button onclick="removeItem('expenses',${i})">Delete</button></div>`).join('')||'No Expenses';
+$('rOrders').textContent=data.jobs.length;
+$('rSales').textContent=money(sales);
+$('rExpenses').textContent=money(expenses);
+$('rLabour').textContent=money(labour);
+$('rBalance').textContent=money(sales-expenses-labour);
 }
-function escapeText(v){
-return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
+$('nav').addEventListener('click',e=>{
+let b=e.target.closest('button[data-page]');
+if(!b)return;
+document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+$(b.dataset.page).classList.add('active');
+document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+b.classList.add('active');
+});
 render();
 </script>
 </body>
