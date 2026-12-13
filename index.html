@@ -1,83 +1,185 @@
-HTML
 
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ratnadeep Furniture ERP</title>
 <style>
-body{font-family:Arial;background:#f1f3f6;margin:0;color:#222}
-header{background:#263b59;color:white;padding:20px;text-align:center}
-nav{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:12px}
-button{padding:15px;border:0;border-radius:9px;background:#263b59;color:white;font-size:16px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f2f4f8;color:#222}
+header{background:#183153;color:white;padding:20px}
+header h2{margin:0}
+header p{margin:6px 0 0;color:#d5e2f5}
+nav{display:flex;overflow-x:auto;background:#fff;padding:10px;gap:8px}
+nav button{border:0;background:#e8edf5;padding:12px;border-radius:8px;white-space:nowrap}
+nav button.active{background:#183153;color:white}
 main{padding:15px}
-.card{background:white;padding:16px;margin:10px 0;border-radius:10px}
-input{width:95%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:6px}
-h3{color:#263b59}
+.page{display:none}
+.page.active{display:block}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:white;padding:18px;border-radius:12px;box-shadow:0 2px 8px #0001}
+.card h3{font-size:14px;color:#666}
+.card strong{font-size:23px}
+.panel{background:white;padding:16px;border-radius:12px;margin-top:15px}
+input,select{width:100%;padding:13px;margin:7px 0;border:1px solid #ccc;border-radius:8px}
+.action{width:100%;padding:13px;background:#183153;color:white;border:0;border-radius:8px;margin-top:8px}
+.item{background:#f5f6f8;padding:12px;margin:8px 0;border-radius:8px}
+table{width:100%;border-collapse:collapse}
+td,th{padding:9px;border-bottom:1px solid #ddd;text-align:left}
+.small{font-size:12px;color:#666}
 </style>
 </head>
 <body>
 <header>
-<h2>RATNADEEP FURNITURE</h2>
+<h2>Ratnadeep Furniture</h2>
 <p>Furniture Management ERP</p>
 </header>
+
 <nav>
-<button onclick="show('home')">Dashboard</button>
-<button onclick="show('customer')">Customers</button>
-<button onclick="show('order')">New Order</button>
-<button onclick="show('stock')">Stock</button>
+<button class="active" onclick="show('home',this)">Dashboard</button>
+<button onclick="show('customers',this)">Customers</button>
+<button onclick="show('products',this)">Products</button>
+<button onclick="show('orders',this)">Orders</button>
+<button onclick="show('expenses',this)">Expenses</button>
+<button onclick="show('reports',this)">Reports</button>
 </nav>
-<main id="app"></main>
+
+<main>
+<section id="home" class="page active">
+<h3>Dashboard</h3>
+<div class="cards">
+<div class="card"><h3>Customers</h3><strong id="totalCustomers">0</strong></div>
+<div class="card"><h3>Products</h3><strong id="totalProducts">0</strong></div>
+<div class="card"><h3>Total Orders</h3><strong id="totalOrders">0</strong></div>
+<div class="card"><h3>Total Sales</h3><strong id="totalSales">₹0</strong></div>
+</div>
+<div class="panel">
+<h3>Welcome to Ratnadeep Furniture ERP</h3>
+<p>Manage your furniture business from your mobile.</p>
+</div>
+</section>
+
+<section id="customers" class="page">
+<h3>Customer Management</h3>
+<div class="panel">
+<input id="customerName" placeholder="Customer Name">
+<input id="customerPhone" placeholder="Mobile Number" type="tel">
+<input id="customerAddress" placeholder="Address">
+<button class="action" onclick="addCustomer()">Save Customer</button>
+</div>
+<div class="panel"><h3>Customer List</h3><div id="customerList"></div></div>
+</section>
+
+<section id="products" class="page">
+<h3>Product Management</h3>
+<div class="panel">
+<input id="productName" placeholder="Product Name">
+<input id="productPrice" type="number" placeholder="Selling Price">
+<input id="productStock" type="number" placeholder="Stock Quantity">
+<button class="action" onclick="addProduct()">Save Product</button>
+</div>
+<div class="panel"><h3>Product List</h3><div id="productList"></div></div>
+</section>
+
+<section id="orders" class="page">
+<h3>New Order</h3>
+<div class="panel">
+<input id="orderCustomer" placeholder="Customer Name">
+<input id="orderItem" placeholder="Furniture Item">
+<input id="orderAmount" type="number" placeholder="Order Amount">
+<button class="action" onclick="addOrder()">Save Order</button>
+</div>
+<div class="panel"><h3>Order History</h3><div id="orderList"></div></div>
+</section>
+
+<section id="expenses" class="page">
+<h3>Business Expenses</h3>
+<div class="panel">
+<input id="expenseName" placeholder="Expense Details">
+<input id="expenseAmount" type="number" placeholder="Amount">
+<button class="action" onclick="addExpense()">Save Expense</button>
+</div>
+<div class="panel"><h3>Expense History</h3><div id="expenseList"></div></div>
+</section>
+
+<section id="reports" class="page">
+<h3>Business Reports</h3>
+<div class="panel">
+<p>Total Sales: <strong id="reportSales">₹0</strong></p>
+<p>Total Expenses: <strong id="reportExpenses">₹0</strong></p>
+<p>Balance: <strong id="reportBalance">₹0</strong></p>
+</div>
+</section>
+</main>
+
 <script>
 let customers=JSON.parse(localStorage.getItem('customers')||'[]');
+let products=JSON.parse(localStorage.getItem('products')||'[]');
 let orders=JSON.parse(localStorage.getItem('orders')||'[]');
+let expenses=JSON.parse(localStorage.getItem('expenses')||'[]');
 
-function show(page){
-let a=document.getElementById('app');
-if(page==='home'){
-a.innerHTML=`<div class="card"><h3>Dashboard</h3>
-Total Customers: ${customers.length}<br>
-Total Orders: ${orders.length}</div>`;
+function save(){
+localStorage.setItem('customers',JSON.stringify(customers));
+localStorage.setItem('products',JSON.stringify(products));
+localStorage.setItem('orders',JSON.stringify(orders));
+localStorage.setItem('expenses',JSON.stringify(expenses));
+render();
 }
-if(page==='customer'){
-a.innerHTML=`<div class="card"><h3>New Customer</h3>
-<input id="name" placeholder="Customer Name">
-<input id="phone" placeholder="Mobile Number">
-<button onclick="addCustomer()">Save Customer</button></div>`;
-}
-if(page==='order'){
-a.innerHTML=`<div class="card"><h3>New Furniture Order</h3>
-<input id="product" placeholder="Furniture Name">
-<input id="amount" type="number" placeholder="Amount">
-<input id="details" placeholder="Order Details">
-<button onclick="addOrder()">Save Order</button></div>`;
-}
-if(page==='stock'){
-a.innerHTML=`<div class="card"><h3>Stock Management</h3>
-<p>Orders saved: ${orders.length}</p></div>`;
-}
+function show(id,btn){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+render();
 }
 function addCustomer(){
-let n=document.getElementById('name').value;
-let p=document.getElementById('phone').value;
-if(!n)return alert('Name required');
-customers.push({n,p});
-localStorage.setItem('customers',JSON.stringify(customers));
-alert('Customer Saved');
-show('home');
+let n=customerName.value.trim(),p=customerPhone.value.trim();
+if(!n){alert('Customer name required');return}
+customers.push({n,p,a:customerAddress.value});
+customerName.value=customerPhone.value=customerAddress.value='';
+save();
+}
+function addProduct(){
+let n=productName.value.trim(),p=Number(productPrice.value),s=Number(productStock.value);
+if(!n||p<=0||s<0||productPrice.value===''||productStock.value===''){alert('Enter valid product details');return}
+products.push({n,p,s});
+productName.value=productPrice.value=productStock.value='';
+save();
 }
 function addOrder(){
-let p=document.getElementById('product').value;
-let m=document.getElementById('amount').value;
-let d=document.getElementById('details').value;
-if(!p)return alert('Furniture name required');
-orders.push({p,m,d});
-localStorage.setItem('orders',JSON.stringify(orders));
-alert('Order Saved');
-show('home');
+let n=orderCustomer.value.trim(),i=orderItem.value.trim(),a=Number(orderAmount.value);
+if(!n||!i||a<=0){alert('Enter valid order details');return}
+orders.push({n,i,a,date:new Date().toLocaleDateString('en-IN')});
+orderCustomer.value=orderItem.value=orderAmount.value='';
+save();
 }
-show('home');
+function addExpense(){
+let n=expenseName.value.trim(),a=Number(expenseAmount.value);
+if(!n||a<=0){alert('Enter valid expense details');return}
+expenses.push({n,a});
+expenseName.value=expenseAmount.value='';
+save();
+}
+function render(){
+totalCustomers.textContent=customers.length;
+totalProducts.textContent=products.length;
+totalOrders.textContent=orders.length;
+let sales=orders.reduce((s,o)=>s+o.a,0);
+let cost=expenses.reduce((s,e)=>s+e.a,0);
+totalSales.textContent='₹'+sales.toLocaleString('en-IN');
+reportSales.textContent='₹'+sales.toLocaleString('en-IN');
+reportExpenses.textContent='₹'+cost.toLocaleString('en-IN');
+reportBalance.textContent='₹'+(sales-cost).toLocaleString('en-IN');
+customerList.innerHTML=customers.map(c=>`<div class="item"><b>${escapeText(c.n)}</b><br>${escapeText(c.p)}<br>${escapeText(c.a||'')}</div>`).join('')||'No customers yet';
+productList.innerHTML=products.map(p=>`<div class="item"><b>${escapeText(p.n)}</b><br>₹${p.p} | Stock: ${p.s}</div>`).join('')||'No products yet';
+orderList.innerHTML=orders.map(o=>`<div class="item"><b>${escapeText(o.n)}</b><br>${escapeText(o.i)}<br>₹${o.a} | ${escapeText(o.date)}</div>`).join('')||'No orders yet';
+expenseList.innerHTML=expenses.map(e=>`<div class="item">${escapeText(e.n)} — ₹${e.a}</div>`).join('')||'No expenses yet';
+}
+function escapeText(v){
+return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+render();
 </script>
 </body>
 </html>
