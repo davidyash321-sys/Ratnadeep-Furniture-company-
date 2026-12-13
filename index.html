@@ -1,57 +1,83 @@
-<!doctype html>
-<html lang="en">
+HTML
+
+<!DOCTYPE html>
+<html lang="hi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#173b32">
-  <meta name="description" content="Ratnadeep Furniture ERP">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <title>Ratnadeep Furniture ERP</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ratnadeep Furniture ERP</title>
+<style>
+body{font-family:Arial;background:#f1f3f6;margin:0;color:#222}
+header{background:#263b59;color:white;padding:20px;text-align:center}
+nav{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:12px}
+button{padding:15px;border:0;border-radius:9px;background:#263b59;color:white;font-size:16px}
+main{padding:15px}
+.card{background:white;padding:16px;margin:10px 0;border-radius:10px}
+input{width:95%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:6px}
+h3{color:#263b59}
+</style>
 </head>
 <body>
-  <div id="app">
-    <header class="topbar">
-      <div><div class="brand">RATNADEEP <span>FURNITURE</span></div><small>Business management</small></div>
-      <button id="logoutBtn" class="secondary hidden">Logout</button>
-    </header>
-    <main>
-      <section id="setupNotice" class="notice hidden"></section>
-      <section id="authView" class="panel auth-panel">
-        <h1>Welcome back</h1><p>Sign in to your furniture business workspace.</p>
-        <form id="loginForm">
-          <label>Email<input name="email" type="email" autocomplete="username" required></label>
-          <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
-          <button class="primary" type="submit">Sign in</button>
-        </form>
-        <p class="muted">First-time setup: create your first user in Supabase Authentication, then assign the admin role using the SQL instructions in README.</p>
-        <div id="authMessage" class="message"></div>
-      </section>
-      <section id="appView" class="hidden">
-        <div class="welcome"><div><h1 id="pageTitle">Dashboard</h1><p id="userLine">Your business at a glance</p></div><span class="live-dot">Workspace</span></div>
-        <nav id="nav" class="nav"></nav>
-        <section id="dashboard" class="view">
-          <div class="stats" id="stats"></div>
-          <div class="panel"><h2>Quick actions</h2><div class="quick-actions">
-            <button data-go="customers">＋ Customer</button><button data-go="sales">＋ Sale</button><button data-go="stock">＋ Stock item</button><button data-go="production">＋ Production job</button>
-          </div></div>
-          <div class="panel"><h2>Recent activity</h2><div id="recent" class="empty">Your latest records will appear here.</div></div>
-        </section>
-        <section id="moduleView" class="view hidden">
-          <div class="panel">
-            <div class="module-head"><div><h2 id="moduleTitle">Customers</h2><p id="moduleDesc" class="muted"></p></div><button id="addBtn" class="primary">＋ Add new</button></div>
-            <div id="recordFormWrap" class="form-wrap hidden"></div>
-            <div class="table-wrap"><table><thead id="tableHead"></thead><tbody id="tableBody"></tbody></table></div>
-            <p id="moduleMessage" class="message"></p>
-          </div>
-        </section>
-      </section>
-    </main>
-    <footer>© <span id="year"></span> Ratnadeep Furniture · ERP</footer>
-  </div>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="config.js"></script>
-  <script src="app.js"></script>
+<header>
+<h2>RATNADEEP FURNITURE</h2>
+<p>Furniture Management ERP</p>
+</header>
+<nav>
+<button onclick="show('home')">Dashboard</button>
+<button onclick="show('customer')">Customers</button>
+<button onclick="show('order')">New Order</button>
+<button onclick="show('stock')">Stock</button>
+</nav>
+<main id="app"></main>
+<script>
+let customers=JSON.parse(localStorage.getItem('customers')||'[]');
+let orders=JSON.parse(localStorage.getItem('orders')||'[]');
+
+function show(page){
+let a=document.getElementById('app');
+if(page==='home'){
+a.innerHTML=`<div class="card"><h3>Dashboard</h3>
+Total Customers: ${customers.length}<br>
+Total Orders: ${orders.length}</div>`;
+}
+if(page==='customer'){
+a.innerHTML=`<div class="card"><h3>New Customer</h3>
+<input id="name" placeholder="Customer Name">
+<input id="phone" placeholder="Mobile Number">
+<button onclick="addCustomer()">Save Customer</button></div>`;
+}
+if(page==='order'){
+a.innerHTML=`<div class="card"><h3>New Furniture Order</h3>
+<input id="product" placeholder="Furniture Name">
+<input id="amount" type="number" placeholder="Amount">
+<input id="details" placeholder="Order Details">
+<button onclick="addOrder()">Save Order</button></div>`;
+}
+if(page==='stock'){
+a.innerHTML=`<div class="card"><h3>Stock Management</h3>
+<p>Orders saved: ${orders.length}</p></div>`;
+}
+}
+function addCustomer(){
+let n=document.getElementById('name').value;
+let p=document.getElementById('phone').value;
+if(!n)return alert('Name required');
+customers.push({n,p});
+localStorage.setItem('customers',JSON.stringify(customers));
+alert('Customer Saved');
+show('home');
+}
+function addOrder(){
+let p=document.getElementById('product').value;
+let m=document.getElementById('amount').value;
+let d=document.getElementById('details').value;
+if(!p)return alert('Furniture name required');
+orders.push({p,m,d});
+localStorage.setItem('orders',JSON.stringify(orders));
+alert('Order Saved');
+show('home');
+}
+show('home');
+</script>
 </body>
 </html>
